@@ -1,0 +1,81 @@
+Build a full-stack SaaS web application for a QR Code Menu + Quote Experience system.
+
+PROJECT NAME: Hassan QR Menu System
+
+---------------------------------------
+SYSTEM OVERVIEW:
+This is a platform that has:
+1. Public QR Code page (customer view)
+2. Admin Dashboard (owner control panel)
+
+---------------------------------------
+1. PUBLIC QR PAGE:
+
+- A single-page modern landing experience
+- Each QR code opens a unique restaurant/business page
+- At the top, show a RANDOM inspirational quote every time the page loads
+- Smooth animated hero section (fade-in / slide-up)
+- Scroll down reveals menu section
+- Menu is dynamic and loaded from database
+- Social media buttons:
+  WhatsApp, Instagram, TikTok, Facebook
+- Premium design with turquoise / blue / white theme
+- Glassmorphism UI
+- Fully responsive mobile-first design
+
+---------------------------------------
+2. ADMIN DASHBOARD:
+
+- Secure login system
+
+LOGIN CREDENTIALS (for development only):
+- Username: Hassan
+- Password: 12345
+
+After login, redirect to dashboard.
+
+DASHBOARD FEATURES:
+- Add menu items (name, description, price, image, category)
+- Edit menu items
+- Delete menu items
+- Manage categories
+- Assign menu to QR codes
+- Update inspirational quotes list
+- View basic analytics (total items, categories, QR codes)
+
+---------------------------------------
+3. DATA STRUCTURE:
+
+- Users (admin only for now)
+- Menu Items
+- Categories
+- Quotes
+- QR Codes (linked to menus)
+
+---------------------------------------
+4. DESIGN:
+
+- Modern SaaS UI like Stripe / Vercel dashboard
+- Sidebar navigation
+- Clean cards and tables
+- Smooth animations
+- Turquoise / blue / white color palette
+- Professional spacing and typography
+
+---------------------------------------
+5. TECH STACK:
+
+- Next.js (App Router)
+- Tailwind CSS
+- Supabase (database + auth OR mock JSON if needed)
+- Framer Motion animations
+
+---------------------------------------
+6. IMPORTANT RULES:
+
+- Must be a fully working project
+- No AI branding or watermark
+- Admin dashboard must be functional
+- Public QR page must reflect dashboard changes in real time
+- Must be production-ready structure
+- Clean code and scalable architecture
