@@ -39,7 +39,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
         <Link href="/admin" className="flex items-center gap-2 font-semibold">
           <QrCode className="h-6 w-6 text-primary" />
-          <span className="text-lg">Hassan QR</span>
+          <span className="text-lg">cup-it QR</span>
         </Link>
       </div>
       <div className="flex-1 overflow-auto py-2">
@@ -104,7 +104,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           </Sheet>
           <span className="font-semibold text-lg flex items-center gap-2">
             <QrCode className="h-5 w-5 text-primary" />
-            Hassan QR
+            cup-it QR
           </span>
         </header>
         <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 bg-background">

@@ -197,7 +197,7 @@ export default function MenuPage() {
       </main>
 
       <footer className="mt-20 py-8 text-center text-sm text-muted-foreground border-t border-border/50">
-        <p>Powered by Hassan QR Menu</p>
+        <p>Powered by cup-it QR Menu</p>
       </footer>
     </div>
   );

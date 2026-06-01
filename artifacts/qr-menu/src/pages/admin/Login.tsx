@@ -9,8 +9,8 @@ import { QrCode, Loader2 } from "lucide-react";
 
 export default function Login() {
   const [, setLocation] = useLocation();
-  const [username, setUsername] = useState("Hassan");
-  const [password, setPassword] = useState("12345");
+  const [username, setUsername] = useState("cup-it");
+  const [password, setPassword] = useState("01044454886");
   const [errorMsg, setErrorMsg] = useState("");
   
   const loginMutation = useLogin();
@@ -41,7 +41,7 @@ export default function Login() {
           <div className="h-16 w-16 bg-primary rounded-full flex items-center justify-center mb-4">
             <QrCode className="h-8 w-8 text-primary-foreground" />
           </div>
-          <h1 className="text-2xl font-bold text-card-foreground">Hassan QR Menu</h1>
+          <h1 className="text-2xl font-bold text-card-foreground">cup-it QR Menu</h1>
           <p className="text-muted-foreground mt-1">Sign in to your dashboard</p>
         </div>
 
