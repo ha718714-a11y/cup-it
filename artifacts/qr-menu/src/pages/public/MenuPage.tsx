@@ -42,39 +42,72 @@ const socialConfig = [
 
 function CoffeeCupSVG() {
   return (
-    <svg viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-24 h-24">
-      {/* Steam wisps */}
-      <motion.path d="M42 26 Q46 16 42 8" stroke="#0d9488" strokeWidth="2.5" strokeLinecap="round" fill="none"
-        animate={{ pathLength: [0, 1, 0], opacity: [0, 1, 0], y: [0, -5, -10] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0 }} />
-      <motion.path d="M57 22 Q61 12 57 4" stroke="#0d9488" strokeWidth="2.5" strokeLinecap="round" fill="none"
-        animate={{ pathLength: [0, 1, 0], opacity: [0, 1, 0], y: [0, -5, -10] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0.45 }} />
-      <motion.path d="M72 26 Q76 16 72 8" stroke="#0d9488" strokeWidth="2.5" strokeLinecap="round" fill="none"
-        animate={{ pathLength: [0, 1, 0], opacity: [0, 1, 0], y: [0, -5, -10] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0.9 }} />
+    <svg viewBox="0 0 180 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-32 h-32">
 
-      {/* Cup body */}
-      <path d="M22 36 L31 100 Q31 108 40 108 L100 108 Q109 108 109 100 L118 36 Z"
-        fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" />
+      {/* === TOP-DOWN CUP: large oval opening so heart shows clearly === */}
 
-      {/* Coffee surface */}
-      <ellipse cx="70" cy="36" rx="48" ry="9" fill="#3b1a05" opacity="0.9" />
-
-      {/* Foam swirl */}
-      <ellipse cx="70" cy="36" rx="36" ry="6.5" fill="#c8945a" opacity="0.35" />
-      <ellipse cx="62" cy="34" rx="14" ry="4" fill="#e0b87a" opacity="0.2" />
-
-      {/* Handle */}
-      <path d="M109 52 Q128 52 128 72 Q128 92 109 92"
-        stroke="rgba(255,255,255,0.22)" strokeWidth="6" strokeLinecap="round" fill="none" />
-
-      {/* cup-it text on cup */}
-      <text x="70" y="85" textAnchor="middle" fontSize="12" fill="rgba(13,148,136,0.6)"
-        fontFamily="sans-serif" fontWeight="bold" letterSpacing="1">cup-it</text>
+      {/* Steam */}
+      {[{ x: 70, dx: -6, delay: 0 }, { x: 90, dx: 5, delay: 0.55 }, { x: 110, dx: -4, delay: 1.1 }].map((s, i) => (
+        <motion.path key={i}
+          d={`M${s.x} 28 Q${s.x + s.dx} 16 ${s.x} 6`}
+          stroke="#0d9488" strokeWidth="2.5" strokeLinecap="round" fill="none"
+          animate={{ opacity: [0, 1, 0], y: [0, -8, -16] }}
+          transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut", delay: s.delay }}
+        />
+      ))}
 
       {/* Saucer */}
-      <ellipse cx="70" cy="112" rx="56" ry="7" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+      <ellipse cx="90" cy="188" rx="72" ry="10" fill="#4a2810" opacity="0.5" />
+      <ellipse cx="90" cy="185" rx="62" ry="7" fill="#6b3a1f" opacity="0.65" />
+
+      {/* Cup body */}
+      <path d="M36 55 Q34 56 34 58 L42 158 Q43 168 56 168 L124 168 Q137 168 138 158 L146 58 Q146 56 144 55 Z"
+        fill="#fdf6ee" stroke="#e0c9a0" strokeWidth="2.2" />
+
+      {/* Cup rim — oval opening viewed from slight above */}
+      <ellipse cx="90" cy="56" rx="56" ry="22" fill="#eedcbc" stroke="#d4b98a" strokeWidth="2" />
+
+      {/* Coffee dark base */}
+      <ellipse cx="90" cy="56" rx="50" ry="19" fill="#3d1a06" />
+
+      {/* Milk foam — creamy white oval */}
+      <ellipse cx="90" cy="55" rx="46" ry="17" fill="#c8a06a" />
+      <ellipse cx="90" cy="54" rx="40" ry="14" fill="#e8d0a8" />
+      <ellipse cx="90" cy="53" rx="34" ry="11" fill="#f2e0c0" />
+
+      {/* === LATTE ART HEART drawn on foam === */}
+      {/* Heart fits inside foam oval: cx=90 cy=53, roughly x:58-122, y:44-62 */}
+      <motion.g
+        initial={{ opacity: 0, scale: 0.5 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4, delay: 0.1, ease: [0.34, 1.56, 0.64, 1] }}
+        style={{ transformOrigin: "90px 53px" }}
+      >
+        {/* Heart shape */}
+        <path
+          d="M90 63 C90 63 70 55 70 46 C70 41 74.5 38 79 38 C83 38 87 41.5 90 45 C93 41.5 97 38 101 38 C105.5 38 110 41 110 46 C110 55 90 63 90 63 Z"
+          fill="#6b2d0e"
+          opacity="0.82"
+        />
+        {/* Left lobe highlight */}
+        <ellipse cx="80" cy="43" rx="4.5" ry="2.5" fill="rgba(220,160,90,0.5)" transform="rotate(-15,80,43)" />
+        {/* Right lobe highlight */}
+        <ellipse cx="100" cy="43" rx="4.5" ry="2.5" fill="rgba(220,160,90,0.3)" transform="rotate(15,100,43)" />
+        {/* Swirl tail */}
+        <path d="M90 46 C88 50 86 55 90 57" stroke="rgba(180,100,30,0.45)" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+        {/* Small shine */}
+        <ellipse cx="81" cy="41" rx="3" ry="1.5" fill="rgba(255,245,220,0.6)" />
+      </motion.g>
+
+      {/* Handle */}
+      <path d="M144 80 Q168 80 168 110 Q168 140 144 140"
+        stroke="#e0c9a0" strokeWidth="11" strokeLinecap="round" fill="none" />
+      <path d="M144 80 Q162 80 162 110 Q162 140 144 140"
+        stroke="#fdf6ee" strokeWidth="7" strokeLinecap="round" fill="none" />
+
+      {/* Subtle body stripe */}
+      <text x="90" y="148" textAnchor="middle" fontSize="12" fill="#d4a96a"
+        fontFamily="sans-serif" fontWeight="bold" letterSpacing="2" opacity="0.7">cup-it</text>
     </svg>
   );
 }
@@ -182,22 +215,29 @@ function QuoteSplash({ quote, businessName }: {
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center gap-8 max-w-lg w-full">
 
-        {/* Logo + cup */}
+        {/* Logo */}
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="flex items-center gap-4"
+          initial={{ opacity: 0, scale: 0.6, y: -40 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
         >
           <img
             src="/cupit-logo.png"
             alt="cup-it"
-            className="w-36 sm:w-44"
-            style={{ filter: "brightness(0) invert(1) drop-shadow(0 0 16px rgba(13,148,136,0.6))" }}
+            className="w-52 sm:w-64"
+            style={{ filter: "brightness(0) invert(1) drop-shadow(0 0 22px rgba(13,148,136,0.7))" }}
           />
+        </motion.div>
+
+        {/* Cup — bounces up */}
+        <motion.div
+          initial={{ opacity: 0, y: 60, scale: 0.7 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.8, ease: [0.34, 1.56, 0.64, 1], delay: 0.5 }}
+        >
           <motion.div
-            animate={{ y: [0, -4, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            animate={{ y: [0, -5, 0] }}
+            transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
           >
             <CoffeeCupSVG />
           </motion.div>
