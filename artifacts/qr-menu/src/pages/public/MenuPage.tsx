@@ -215,17 +215,42 @@ function QuoteSplash({ quote, businessName }: {
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center gap-8 max-w-lg w-full">
 
-        {/* Logo */}
+        {/* Logo with teal stripe backdrop */}
         <motion.div
           initial={{ opacity: 0, scale: 0.6, y: -40 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+          className="relative flex items-center justify-center px-10 py-6 rounded-2xl overflow-hidden"
+          style={{
+            background: "rgba(13,148,136,0.07)",
+          }}
         >
+          {/* Diagonal teal stripes */}
+          <div
+            className="absolute inset-0 rounded-2xl"
+            style={{
+              backgroundImage: `repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(13,148,136,0.18) 10px,
+                rgba(13,148,136,0.18) 13px
+              )`,
+            }}
+          />
+          {/* Subtle teal glow at edges */}
+          <div
+            className="absolute inset-0 rounded-2xl"
+            style={{
+              boxShadow: "inset 0 0 30px rgba(13,148,136,0.12)",
+            }}
+          />
+          {/* Logo */}
           <img
             src="/cupit-logo.png"
             alt="cup-it"
-            className="w-52 sm:w-64"
-            style={{ filter: "brightness(0) invert(1) drop-shadow(0 0 22px rgba(13,148,136,0.7))" }}
+            className="relative w-64 sm:w-80"
+            style={{ filter: "brightness(0) invert(1) drop-shadow(0 0 20px rgba(255,255,255,0.3))" }}
           />
         </motion.div>
 
