@@ -89,23 +89,20 @@ function QuoteSplash({ quote, businessName }: { quote: { text: string; author?: 
         />
       ))}
 
-      {/* Top ornament */}
+      {/* Logo */}
       <motion.div
-        variants={ornamentVariants}
-        initial="hidden"
-        animate="visible"
-        className="w-24 h-px bg-gradient-to-r from-transparent via-teal-400 to-transparent mb-10"
-      />
-
-      {/* Logo / name */}
-      <motion.p
-        initial={{ opacity: 0, letterSpacing: "0.5em" }}
-        animate={{ opacity: 0.5, letterSpacing: "0.3em" }}
-        transition={{ duration: 1, delay: 0.4 }}
-        className="text-teal-300 text-sm uppercase tracking-widest font-light mb-8"
+        initial={{ opacity: 0, scale: 0.85, y: -10 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        className="mb-8"
       >
-        {businessName}
-      </motion.p>
+        <img
+          src="/cupit-logo.png"
+          alt="cup-it"
+          className="w-44 sm:w-56 mx-auto drop-shadow-2xl"
+          style={{ filter: "brightness(0) invert(1) drop-shadow(0 0 20px rgba(13,148,136,0.5))" }}
+        />
+      </motion.div>
 
       {/* Quote text */}
       {quote && (
