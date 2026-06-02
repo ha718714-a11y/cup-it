@@ -1,7 +1,8 @@
 import { useParams } from "wouter";
 import { useGetPublicMenu } from "@workspace/api-client-react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Loader2, ChevronDown } from "lucide-react";
+import { useState, useEffect } from "react";
 
 function WhatsAppIcon() {
   return (
@@ -39,136 +40,218 @@ const socialConfig = [
   { key: "facebook" as const, label: "Facebook", icon: FacebookIcon, color: "from-[#1877F2] to-[#0d5bbf]", getUrl: (v: string) => v },
 ];
 
-function QuoteSplash({ quote, businessName }: { quote: { text: string; author?: string | null } | null | undefined; businessName: string }) {
-  const isArabic = quote?.text ? /[\u0600-\u06FF]/.test(quote.text) : false;
-  const words = quote?.text?.split(" ") ?? [];
+function CoffeeCupSVG() {
+  return (
+    <svg viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-24 h-24">
+      {/* Steam wisps */}
+      <motion.path d="M42 26 Q46 16 42 8" stroke="#0d9488" strokeWidth="2.5" strokeLinecap="round" fill="none"
+        animate={{ pathLength: [0, 1, 0], opacity: [0, 1, 0], y: [0, -5, -10] }}
+        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0 }} />
+      <motion.path d="M57 22 Q61 12 57 4" stroke="#0d9488" strokeWidth="2.5" strokeLinecap="round" fill="none"
+        animate={{ pathLength: [0, 1, 0], opacity: [0, 1, 0], y: [0, -5, -10] }}
+        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0.45 }} />
+      <motion.path d="M72 26 Q76 16 72 8" stroke="#0d9488" strokeWidth="2.5" strokeLinecap="round" fill="none"
+        animate={{ pathLength: [0, 1, 0], opacity: [0, 1, 0], y: [0, -5, -10] }}
+        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0.9 }} />
 
-  const containerVariants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.12 } },
-  };
+      {/* Cup body */}
+      <path d="M22 36 L31 100 Q31 108 40 108 L100 108 Q109 108 109 100 L118 36 Z"
+        fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" />
 
-  const wordVariants = {
-    hidden: { opacity: 0, y: 30, filter: "blur(8px)" },
-    visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-  };
+      {/* Coffee surface */}
+      <ellipse cx="70" cy="36" rx="48" ry="9" fill="#3b1a05" opacity="0.9" />
 
-  const ornamentVariants = {
-    hidden: { scaleX: 0, opacity: 0 },
-    visible: { scaleX: 1, opacity: 1, transition: { duration: 0.8, ease: "easeOut" } },
-  };
+      {/* Foam swirl */}
+      <ellipse cx="70" cy="36" rx="36" ry="6.5" fill="#c8945a" opacity="0.35" />
+      <ellipse cx="62" cy="34" rx="14" ry="4" fill="#e0b87a" opacity="0.2" />
+
+      {/* Handle */}
+      <path d="M109 52 Q128 52 128 72 Q128 92 109 92"
+        stroke="rgba(255,255,255,0.22)" strokeWidth="6" strokeLinecap="round" fill="none" />
+
+      {/* cup-it text on cup */}
+      <text x="70" y="85" textAnchor="middle" fontSize="12" fill="rgba(13,148,136,0.6)"
+        fontFamily="sans-serif" fontWeight="bold" letterSpacing="1">cup-it</text>
+
+      {/* Saucer */}
+      <ellipse cx="70" cy="112" rx="56" ry="7" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+    </svg>
+  );
+}
+
+function TypewriterText({ text, dir }: { text: string; dir: "rtl" | "ltr" }) {
+  const [displayed, setDisplayed] = useState("");
+  const [phase, setPhase] = useState<"typing" | "hold" | "done">("typing");
+
+  useEffect(() => {
+    setDisplayed("");
+    setPhase("typing");
+    let i = 0;
+    const interval = setInterval(() => {
+      i++;
+      setDisplayed(text.slice(0, i));
+      if (i >= text.length) {
+        clearInterval(interval);
+        setPhase("hold");
+        setTimeout(() => setPhase("done"), 1200);
+      }
+    }, 45);
+    return () => clearInterval(interval);
+  }, [text]);
 
   return (
-    <section className="relative min-h-[100dvh] flex flex-col items-center justify-center px-6 overflow-hidden" style={{ background: "linear-gradient(135deg, #1A0A03 0%, #2D1205 40%, #1A0A03 100%)" }}>
-      {/* Ambient glow circles */}
+    <motion.p
+      dir={dir}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3 }}
+      className="text-2xl sm:text-3xl md:text-4xl font-bold leading-relaxed text-center"
+      style={{
+        color: "#F5E6D3",
+        fontFamily: "'Cairo', 'Segoe UI', sans-serif",
+        textShadow: "0 0 30px rgba(13,148,136,0.25)",
+        minHeight: "4rem",
+      }}
+    >
+      {displayed}
+      {phase === "typing" && (
+        <motion.span
+          animate={{ opacity: [1, 0] }}
+          transition={{ duration: 0.5, repeat: Infinity }}
+          style={{ color: "#0d9488" }}
+        >|</motion.span>
+      )}
+    </motion.p>
+  );
+}
+
+function QuoteSplash({ quote, businessName }: {
+  quote: { text: string; author?: string | null } | null | undefined;
+  businessName: string;
+}) {
+  const isArabic = quote?.text ? /[\u0600-\u06FF]/.test(quote.text) : true;
+  const dir = isArabic ? "rtl" : "ltr";
+
+  return (
+    <section
+      className="relative min-h-[100dvh] flex flex-col items-center justify-center px-6 overflow-hidden"
+      style={{ background: "linear-gradient(160deg, #120602 0%, #2C1006 45%, #150803 100%)" }}
+    >
+      {/* Ambient glows */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <motion.div
-          initial={{ opacity: 0, scale: 0.6 }}
-          animate={{ opacity: 0.18, scale: 1 }}
-          transition={{ duration: 2, ease: "easeOut" }}
-          className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full"
-          style={{ background: "radial-gradient(circle, #0d9488 0%, transparent 70%)" }}
+          initial={{ opacity: 0, scale: 0.5 }}
+          animate={{ opacity: 0.15, scale: 1 }}
+          transition={{ duration: 2.5, ease: "easeOut" }}
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
+          style={{ background: "radial-gradient(circle, #0d9488 0%, transparent 65%)" }}
         />
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 0.08 }}
-          transition={{ duration: 2.5, delay: 0.3 }}
-          className="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full"
-          style={{ background: "radial-gradient(circle, #d97706 0%, transparent 70%)" }}
+          animate={{ opacity: 0.07 }}
+          transition={{ duration: 3, delay: 0.5 }}
+          className="absolute bottom-1/4 left-1/4 w-72 h-72 rounded-full"
+          style={{ background: "radial-gradient(circle, #c8945a 0%, transparent 70%)" }}
         />
       </div>
 
-      {/* Particles */}
-      {[...Array(6)].map((_, i) => (
+      {/* Floating particles */}
+      {[...Array(8)].map((_, i) => (
         <motion.div
           key={i}
-          className="absolute w-1 h-1 rounded-full bg-teal-400/40"
-          initial={{ opacity: 0, x: `${15 + i * 14}%`, y: "110%" }}
-          animate={{ opacity: [0, 0.6, 0], y: "-10%" }}
-          transition={{ duration: 4 + i * 0.7, delay: i * 0.5, repeat: Infinity, ease: "linear" }}
+          className="absolute rounded-full"
+          style={{
+            width: i % 2 === 0 ? 3 : 2,
+            height: i % 2 === 0 ? 3 : 2,
+            background: i % 3 === 0 ? "#0d9488" : "#c8945a",
+            left: `${10 + i * 11}%`,
+            opacity: 0.4,
+          }}
+          animate={{ y: [80, -20], opacity: [0, 0.5, 0] }}
+          transition={{
+            duration: 5 + i * 0.6,
+            delay: i * 0.4,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
         />
       ))}
 
-      {/* Logo */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.85, y: -10 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="mb-8"
-      >
-        <img
-          src="/cupit-logo.png"
-          alt="cup-it"
-          className="w-44 sm:w-56 mx-auto drop-shadow-2xl"
-          style={{ filter: "brightness(0) invert(1) drop-shadow(0 0 20px rgba(13,148,136,0.5))" }}
-        />
-      </motion.div>
+      {/* Content */}
+      <div className="relative z-10 flex flex-col items-center gap-8 max-w-lg w-full">
 
-      {/* Quote text */}
-      {quote && (
-        <div className="max-w-2xl text-center">
+        {/* Logo + cup side by side */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="flex items-center gap-4"
+        >
+          {/* cup-it logo */}
+          <img
+            src="/cupit-logo.png"
+            alt="cup-it"
+            className="w-36 sm:w-44"
+            style={{
+              filter: "brightness(0) invert(1) drop-shadow(0 0 16px rgba(13,148,136,0.6))",
+            }}
+          />
+          {/* Coffee cup SVG */}
           <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className={`flex flex-wrap justify-center gap-x-3 gap-y-1 ${isArabic ? "flex-row-reverse" : ""}`}
-            dir={isArabic ? "rtl" : "ltr"}
+            animate={{ y: [0, -4, 0] }}
+            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           >
-            {words.map((word, i) => (
-              <motion.span
-                key={i}
-                variants={wordVariants}
-                className="text-3xl sm:text-4xl md:text-5xl font-bold leading-relaxed"
-                style={{
-                  color: "#F5E6D3",
-                  textShadow: "0 0 40px rgba(13,148,136,0.3)",
-                  fontFamily: isArabic ? "'Cairo', 'Tajawal', serif" : "serif",
-                }}
-              >
-                {word}
-              </motion.span>
-            ))}
+            <CoffeeCupSVG />
           </motion.div>
+        </motion.div>
 
-          {quote.author && (
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 0.6 }}
-              transition={{ delay: words.length * 0.12 + 0.5, duration: 0.8 }}
-              className="mt-8 text-sm tracking-wider"
-              style={{ color: "#C9A87A", fontStyle: "italic" }}
-              dir={isArabic ? "rtl" : "ltr"}
-            >
-              — {quote.author}
-            </motion.p>
+        {/* Divider */}
+        <motion.div
+          initial={{ scaleX: 0, opacity: 0 }}
+          animate={{ scaleX: 1, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="w-32 h-px"
+          style={{ background: "linear-gradient(to right, transparent, #0d9488, transparent)" }}
+        />
+
+        {/* Quote */}
+        <div className="w-full px-2">
+          {quote ? (
+            <TypewriterText text={quote.text} dir={dir} />
+          ) : (
+            <p className="text-2xl text-center" style={{ color: "#F5E6D3" }}>أهلاً بيك في cup-it</p>
           )}
         </div>
-      )}
 
-      {/* Bottom ornament */}
-      <motion.div
-        variants={ornamentVariants}
-        initial="hidden"
-        animate="visible"
-        transition={{ delay: 0.8 }}
-        className="w-24 h-px bg-gradient-to-r from-transparent via-teal-400 to-transparent mt-10"
-      />
+        {/* Author */}
+        {quote?.author && (
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.5 }}
+            transition={{ delay: (quote.text.length * 0.045) + 0.8, duration: 0.8 }}
+            className="text-sm tracking-widest"
+            style={{ color: "#c8945a", fontStyle: "italic" }}
+          >
+            — {quote.author}
+          </motion.p>
+        )}
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.2, duration: 0.8 }}
-        className="absolute bottom-8 flex flex-col items-center gap-2"
-      >
-        <p className="text-xs tracking-widest uppercase" style={{ color: "#9A7A5A" }}>اسكرول للمنيو</p>
+        {/* Scroll arrow */}
         <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.5 }}
+          className="flex flex-col items-center gap-1 mt-4"
         >
-          <ChevronDown className="h-5 w-5" style={{ color: "#0d9488" }} />
+          <p className="text-xs tracking-widest" style={{ color: "#6b4226" }}>اسكرول للمنيو</p>
+          <motion.div
+            animate={{ y: [0, 7, 0] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ChevronDown className="h-5 w-5" style={{ color: "#0d9488" }} />
+          </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }
@@ -181,7 +264,7 @@ export default function MenuPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center" style={{ background: "#1A0A03" }}>
+      <div className="min-h-screen flex flex-col items-center justify-center" style={{ background: "#120602" }}>
         <Loader2 className="h-10 w-10 animate-spin mb-4" style={{ color: "#0d9488" }} />
         <p className="animate-pulse" style={{ color: "#9A7A5A" }}>جاري تحميل المنيو...</p>
       </div>
@@ -190,9 +273,9 @@ export default function MenuPage() {
 
   if (error || !data) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center" style={{ background: "#1A0A03" }}>
-        <h1 className="text-3xl font-bold mb-2" style={{ color: "#EF4444" }}>المنيو غير متاح</h1>
-        <p style={{ color: "#9A7A5A" }}>هذا الـ QR قد يكون غير نشط. تواصل مع أحد الموظفين.</p>
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center" style={{ background: "#120602" }}>
+        <h1 className="text-3xl font-bold mb-2" style={{ color: "#EF4444" }}>المنيو مش متاح</h1>
+        <p style={{ color: "#9A7A5A" }}>الـ QR ده ممكن يكون غير نشط. تواصل مع أحد الموظفين.</p>
       </div>
     );
   }
@@ -206,29 +289,30 @@ export default function MenuPage() {
   const activeSocials = socialConfig.filter((s) => !!qrSocials[s.key]);
 
   return (
-    <div style={{ background: "#1A0A03" }}>
-      {/* === SPLASH SCREEN === */}
+    <div style={{ background: "#120602" }}>
+      {/* SPLASH */}
       <QuoteSplash quote={randomQuote} businessName={businessName} />
 
-      {/* === SOCIALS + MENU SECTION === */}
-      <div style={{ background: "linear-gradient(180deg, #1A0A03 0%, #2C1508 100%)" }}>
-        {/* Social buttons */}
+      {/* MENU SECTION */}
+      <div style={{ background: "linear-gradient(180deg, #120602 0%, #1e0d04 100%)" }}>
+
+        {/* Socials */}
         {activeSocials.length > 0 && (
-          <div className="pt-16 pb-8 px-6">
+          <div className="pt-14 pb-6 px-6">
             <motion.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              className="text-center text-xs tracking-widest uppercase mb-6"
-              style={{ color: "#9A7A5A" }}
+              className="text-center text-xs tracking-widest uppercase mb-5"
+              style={{ color: "#6b4226" }}
             >
               تابعونا
             </motion.p>
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.5 }}
               className="flex flex-wrap justify-center gap-3"
             >
               {activeSocials.map((social) => {
@@ -253,68 +337,61 @@ export default function MenuPage() {
           </div>
         )}
 
-        {/* Divider */}
+        {/* Menu divider */}
         <div className="flex items-center gap-4 px-8 py-4">
           <div className="flex-1 h-px" style={{ background: "linear-gradient(to right, transparent, #0d9488, transparent)" }} />
           <span className="text-xs tracking-widest uppercase" style={{ color: "#0d9488" }}>المنيو</span>
           <div className="flex-1 h-px" style={{ background: "linear-gradient(to right, transparent, #0d9488, transparent)" }} />
         </div>
 
-        {/* Menu */}
-        <main className="max-w-3xl mx-auto px-4 sm:px-6 pt-4 pb-20 space-y-16">
+        {/* Items */}
+        <main className="max-w-3xl mx-auto px-4 sm:px-6 pt-2 pb-20 space-y-14">
           {categories.length === 0 ? (
             <div className="text-center py-12" style={{ color: "#9A7A5A" }}>لا توجد أصناف متاحة حالياً.</div>
           ) : (
             categories.map((category, catIdx) => {
               const categoryItems = menuItems.filter((item) => item.categoryId === category.id);
               if (categoryItems.length === 0) return null;
-
               return (
                 <motion.section
                   key={category.id}
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 32 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.5, delay: catIdx * 0.05 }}
-                  className="space-y-5"
+                  transition={{ duration: 0.45, delay: catIdx * 0.04 }}
+                  className="space-y-4"
                 >
-                  {/* Category header */}
-                  <div className="text-center mb-8">
-                    <h2
-                      className="text-2xl md:text-3xl font-bold inline-block relative"
-                      style={{ color: "#F5E6D3", fontFamily: "'Cairo', serif" }}
-                    >
+                  <div className="text-center mb-7">
+                    <h2 className="text-2xl font-bold" style={{ color: "#F5E6D3", fontFamily: "'Cairo', sans-serif" }}>
                       {category.name}
                     </h2>
-                    <div className="mt-2 mx-auto w-16 h-0.5" style={{ background: "#0d9488" }} />
+                    <div className="mt-2 mx-auto w-14 h-0.5 rounded-full" style={{ background: "#0d9488" }} />
                     {category.description && (
-                      <p className="mt-3 text-sm" style={{ color: "#9A7A5A" }}>{category.description}</p>
+                      <p className="mt-2 text-xs" style={{ color: "#6b4226" }}>{category.description}</p>
                     )}
                   </div>
 
-                  {/* Items */}
-                  <div className="grid gap-3">
+                  <div className="grid gap-2.5">
                     {categoryItems.map((item, itemIdx) => (
                       <motion.div
                         key={item.id}
-                        initial={{ opacity: 0, x: -16 }}
+                        initial={{ opacity: 0, x: -12 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.35, delay: itemIdx * 0.04 }}
-                        className={`flex items-center justify-between gap-4 px-5 py-4 rounded-2xl transition-all ${!item.available ? "opacity-50" : ""}`}
+                        transition={{ duration: 0.3, delay: itemIdx * 0.03 }}
+                        className={`flex items-center justify-between gap-4 px-5 py-4 rounded-2xl ${!item.available ? "opacity-40" : ""}`}
                         style={{
-                          background: "rgba(255,255,255,0.04)",
-                          border: "1px solid rgba(255,255,255,0.07)",
-                          backdropFilter: "blur(8px)",
+                          background: "rgba(255,255,255,0.035)",
+                          border: "1px solid rgba(255,255,255,0.06)",
                         }}
                       >
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-semibold text-base leading-snug" style={{ color: "#F5E6D3" }}>{item.name}</h3>
+                          <h3 className="font-semibold text-base" style={{ color: "#F5E6D3" }}>{item.name}</h3>
                           {item.description && (
-                            <p className="text-xs mt-0.5 line-clamp-1" style={{ color: "#9A7A5A" }}>{item.description}</p>
+                            <p className="text-xs mt-0.5 line-clamp-1" style={{ color: "#6b4226" }}>{item.description}</p>
                           )}
                           {!item.available && (
-                            <span className="text-xs mt-1 inline-block px-2 py-0.5 rounded" style={{ background: "rgba(239,68,68,0.15)", color: "#F87171" }}>نفذت</span>
+                            <span className="text-xs mt-1 inline-block px-2 py-0.5 rounded" style={{ background: "rgba(239,68,68,0.12)", color: "#F87171" }}>نفذت</span>
                           )}
                         </div>
                         <span className="font-bold text-lg shrink-0" style={{ color: "#0d9488" }}>
@@ -329,8 +406,7 @@ export default function MenuPage() {
           )}
         </main>
 
-        {/* Footer */}
-        <div className="text-center py-8 border-t" style={{ borderColor: "rgba(255,255,255,0.06)", color: "#5A3D25" }}>
+        <div className="text-center py-8 border-t" style={{ borderColor: "rgba(255,255,255,0.05)", color: "#3d1f0a" }}>
           <p className="text-xs tracking-widest">cup-it · تانطا · شارع محاب</p>
         </div>
       </div>
