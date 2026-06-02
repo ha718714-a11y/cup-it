@@ -137,29 +137,8 @@ function QuoteSplash({ quote, businessName }: {
       className="relative min-h-[100dvh] flex flex-col items-center justify-center px-6 overflow-hidden"
       style={{
         background: "linear-gradient(160deg, #120602 0%, #2C1006 45%, #150803 100%)",
-        boxShadow: "inset 0 0 0 3px #0d9488, inset 0 0 0 6px rgba(13,148,136,0.15)",
       }}
     >
-      {/* Animated corner frames */}
-      {[
-        { top: 12, left: 12, rotate: 0 },
-        { top: 12, right: 12, rotate: 90 },
-        { bottom: 12, right: 12, rotate: 180 },
-        { bottom: 12, left: 12, rotate: 270 },
-      ].map((pos, i) => (
-        <motion.div
-          key={i}
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: i * 0.12 }}
-          className="absolute pointer-events-none"
-          style={{ ...pos, width: 28, height: 28 }}
-        >
-          <svg viewBox="0 0 28 28" fill="none">
-            <path d="M2 26 L2 2 L26 2" stroke="#0d9488" strokeWidth="3" strokeLinecap="round" />
-          </svg>
-        </motion.div>
-      ))}
       {/* Ambient glows */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <motion.div
@@ -203,34 +182,19 @@ function QuoteSplash({ quote, businessName }: {
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center gap-8 max-w-lg w-full">
 
-        {/* Logo + cup — framed */}
+        {/* Logo + cup */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex items-center gap-4 px-8 py-5 rounded-2xl"
-          style={{
-            border: "2px solid rgba(13,148,136,0.55)",
-            boxShadow: "0 0 18px rgba(13,148,136,0.18), inset 0 0 14px rgba(13,148,136,0.05)",
-            background: "rgba(13,148,136,0.04)",
-          }}
+          className="flex items-center gap-4"
         >
-          {/* Corner dots */}
-          {["-top-1.5 -left-1.5", "-top-1.5 -right-1.5", "-bottom-1.5 -left-1.5", "-bottom-1.5 -right-1.5"].map((cls, i) => (
-            <motion.div key={i} className={`absolute ${cls} w-3 h-3 rounded-full`}
-              style={{ background: "#0d9488" }}
-              animate={{ opacity: [0.6, 1, 0.6], scale: [1, 1.2, 1] }}
-              transition={{ duration: 2, repeat: Infinity, delay: i * 0.3 }}
-            />
-          ))}
-          {/* cup-it logo */}
           <img
             src="/cupit-logo.png"
             alt="cup-it"
             className="w-36 sm:w-44"
             style={{ filter: "brightness(0) invert(1) drop-shadow(0 0 16px rgba(13,148,136,0.6))" }}
           />
-          {/* Coffee cup SVG */}
           <motion.div
             animate={{ y: [0, -4, 0] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
