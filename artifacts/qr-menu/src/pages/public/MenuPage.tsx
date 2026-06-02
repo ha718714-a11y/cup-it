@@ -220,37 +220,29 @@ function QuoteSplash({ quote, businessName }: {
           initial={{ opacity: 0, scale: 0.6, y: -40 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-          className="relative flex items-center justify-center px-10 py-6 rounded-2xl overflow-hidden"
-          style={{
-            background: "rgba(13,148,136,0.07)",
-          }}
+          className="relative w-fit flex items-center justify-center rounded-2xl overflow-hidden"
+          style={{ padding: "10px 16px" }}
         >
-          {/* Diagonal teal stripes */}
+          {/* Diagonal teal stripes background */}
           <div
-            className="absolute inset-0 rounded-2xl"
+            className="absolute inset-0"
             style={{
+              background: "rgba(13,148,136,0.1)",
               backgroundImage: `repeating-linear-gradient(
                 45deg,
                 transparent,
-                transparent 10px,
-                rgba(13,148,136,0.18) 10px,
-                rgba(13,148,136,0.18) 13px
+                transparent 8px,
+                rgba(13,148,136,0.28) 8px,
+                rgba(13,148,136,0.28) 11px
               )`,
-            }}
-          />
-          {/* Subtle teal glow at edges */}
-          <div
-            className="absolute inset-0 rounded-2xl"
-            style={{
-              boxShadow: "inset 0 0 30px rgba(13,148,136,0.12)",
             }}
           />
           {/* Logo */}
           <img
             src="/cupit-logo.png"
             alt="cup-it"
-            className="relative w-64 sm:w-80"
-            style={{ filter: "brightness(0) invert(1) drop-shadow(0 0 20px rgba(255,255,255,0.3))" }}
+            className="relative w-56 sm:w-64"
+            style={{ filter: "brightness(0) invert(1) drop-shadow(0 2px 12px rgba(0,0,0,0.5))" }}
           />
         </motion.div>
 
